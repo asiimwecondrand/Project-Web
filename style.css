@@ -1,0 +1,43 @@
+:root {
+    --must-green: #71bf44;
+    --must-yellow: #fdb913;
+    --must-dark: #2c3e50;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+
+#auth-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=1470&auto=format&fit=crop');
+    background-size: cover; display: flex; justify-content: center; align-items: center; z-index: 2000;
+    /* Make the logo image smaller */
+.auth-header img {
+    width: 80px;   /* Adjust size as needed */
+    height: auto;
+}
+}
+
+
+.auth-box { background: white; padding: 30px; border-radius: 8px; width: 380px; text-align: center; border-top: 10px solid var(--must-green); }
+.must-btn { background: var(--must-green); color: white; border: none; padding: 12px; width: 100%; cursor: pointer; border-radius: 4px; margin-top: 10px; font-weight: bold; }
+
+.navbar { background: var(--must-green); color: white; display: flex; justify-content: space-between; padding: 15px 5%; }
+.navbar ul { display: flex; list-style: none; gap: 20px; }
+.navbar ul li { cursor: pointer; font-weight: bold; }
+.navbar ul li:hover { color: var(--must-yellow); }
+
+.container { max-width: 900px; margin: 2rem auto; padding: 20px; }
+.hero { background: var(--must-dark); color: white; padding: 40px; border-radius: 8px; text-align: center; margin-bottom: 20px; }
+
+.panel { display: none; }
+.active { display: block; animation: fadeIn 0.5s; }
+
+.card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-top: 20px; }
+input, select { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; }
+th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+.btn-danger { background: #e74c3c; color: white; border: none; padding: 10px; width: 100%; margin-top: 20px; cursor: pointer; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uni-Library Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Authentication Overlay with Live Background -->
+    <div id="auth-overlay">
+        <!-- The CSS '::before' selector handles the moving background image here -->
+        <div class="auth-box">
+            <div class="auth-header">
+                <!-- Replace 'logo.jpg' with your actual university logo path -->
+                <img src="logo.jpg" alt="MUST Logo">
+                <h2>Uni-Library Portal</h2>
+                <p>Register to Access the System</p>
+            </div>
+
+            <!-- Registration View -->
+            <div id="register-view">
+                <form id="regForm">
+                    <input type="text" id="regFullName" placeholder="Full Name" required>
+                    <input type="text" id="regNo" placeholder="Reg No (e.g. BIT/001)" required>
+                    <input type="password" id="regPass" placeholder="Create Password" required>
+                    <button type="submit" class="must-btn">REGISTER</button>
+                </form>
+                <p class="toggle-text">Already registered? <a href="#" onclick="toggleAuth('login')">Log In</a></p>
+            </div>
+
+            <!-- Login View -->
+            <div id="login-view" style="display: none;">
+                <form id="loginForm">
+                    <input type="text" id="loginRegNo" placeholder="Reg No" required>
+                    <input type="password" id="loginPass" placeholder="Password" required>
+                    <button type="submit" class="must-btn">LOG IN</button>
+                </form>
+                <p id="loginError" class="error-text" style="display: none; color: #e74c3c; margin-top: 10px;">Invalid Credentials!</p>
+                <p class="toggle-text"><a href="#" onclick="toggleAuth('register')">Back to Register</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area (Hidden until Login) -->
+    <div id="main-content" style="display: none;">
+        <nav class="navbar">
+            <div class="logo">Uni-Library</div>
+            <ul>
+                <li onclick="showSection('home')">Home</li>
+                <li onclick="showSection('booking')">Reserve Book</li>
+                <li onclick="showSection('admin')">Admin Panel</li>
+                <li onclick="logout()" style="color: var(--must-yellow);">Logout</li>
+            </ul>
+        </nav>
+
+        <div class="container">
+            <!-- Home Section -->
+            <section id="home" class="panel active">
+                <div class="hero">
+                    <h1 id="welcomeUser">Welcome to Uni-Library</h1>
+                    <p>Accessing Knowledge and understanding in all courses</p>
+                </div>
+                <div class="card">
+                    <h3>Current Library Catalog</h3>
+                    <ul id="catalogList" class="data-list">
+                        <!-- Books injected by script.js -->
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Booking Section -->
+            <section id="booking" class="panel">
+                <div class="hero">
+                    <h1>Reserve a Resource</h1>
+                    <p>Secure your study material in advance.</p>
+                </div>
+                <div class="card">
+                    <form id="bookForm">
+                        <label>Select an I.T. Book</label>
+                        <select id="bookSelect" required></select>
+                        
+                        <label>Pick-up Date</label>
+                        <input type="date" id="bookDate" required>
+                        
+                        <button type="submit" class="must-btn">Confirm Reservation</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Admin Section -->
+            <section id="admin" class="panel">
+                <div class="hero">
+                    <h1>Librarian Dashboard</h1>
+                    <p>Manage the database and monitor student activity.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Add New I.T. Book</h3>
+                    <form id="addBookForm">
+                        <input type="text" id="newBookTitle" placeholder="Book Title" required>
+                        <input type="text" id="newBookAuthor" placeholder="Author" required>
+                        <button type="submit" class="must-btn" style="background: #27ae60;">Save to Catalog</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3>Active Student Reservations</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Book Title</th>
+                                <th>Pick-up Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Rows injected by script.js -->
+                        </tbody>
+                    </table>
+                    <button class="btn-danger" onclick="clearData()">Wipe Entire Database</button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
